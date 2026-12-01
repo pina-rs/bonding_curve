@@ -17,3 +17,11 @@ overrides:
   # Miniflare pins an affected undici release; stay on its patched 7.x line.
   # GHSA-xjj6-f33q-929c is fixed in 7.30.1.
   undici@7.29.1: 7.30.1
+  # Astro and Vitest resolve Vite 8.3.3, which carries GHSA-p4f5-76q4-ffq7
+  # (CVE-2026-140097). 8.3.7 is the patched release of the same minor line.
+  vite: 8.3.7
+  # Vite 8.3.7's optional WASM rolldown binding depends on @emnapi 2.0.0-beta.2.
+  # pnpm then pairs that runtime with @emnapi/core 1.11.3 for Astro's
+  # wasm-runtime 1.2.4, which crashes astro check. Keep the 1.11.3 pair.
+  "@emnapi/core@2.0.0-beta.2": 1.11.3
+  "@emnapi/runtime@2.0.0-beta.2": 1.11.3
