@@ -94,6 +94,12 @@ devenv shell -- cargo deny check -D warnings advisories bans sources
 
 Reassess these exceptions whenever the RPC SDK, compression call paths, or selected features change. Remove them when the SDK accepts the patched releases. All other advisory, source, and dependency-ban checks remain enforced.
 
+## curve25519-dalek AVX-512 advisory
+
+`solana-address 2.9.0` requires `curve25519-dalek ^4.1.3`, and `ed25519-dalek 2.2.0` requires `^4`. [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620.html) is fixed in `5.1.0`, which those ranges reject, so the lockfile stays on `4.1.3`.
+
+On `4.1.3` the vulnerable code is the AVX-512 scalar-multiplication backend. It is compiled only when the simd backend is selected and the compiler is nightly, then chosen at runtime on a CPU with `avx512ifma` and `avx512vl`. Host builds use `nightly-2026-09-15`, which would select that backend on x86_64. `.cargo/config.toml` sets `curve25519_dalek_backend="serial"`, the override the advisory gives for this version. Serial and fiat arithmetic are unaffected. The SBF program target is not x86_64, so it cannot select AVX-512. Remove the `deny.toml` exception when the SDK accepts `>=5.1.0`.
+
 ## Known limitations
 
 - **AMM tier rates can change before graduation.** A configuration pins its tier's address, not its rates: the tier's authority may change them at any time, and a pool snapshots whatever the tier says when it is created. A graduating launch therefore pays the tier's current rates, bounded by the AMM's own 10% cap. Use a tier whose authority you trust, and re-read its rates before relying on them.
