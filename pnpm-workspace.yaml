@@ -17,6 +17,9 @@ overrides:
   # Miniflare pins an affected undici release; stay on its patched 7.x line.
   # GHSA-xjj6-f33q-929c is fixed in 7.30.1.
   undici@7.29.1: 7.30.1
+  # @solana/rpc-subscriptions and miniflare resolve an affected ws release;
+  # GHSA-37g9-w4hg-h9qr is fixed in 8.23.0.
+  ws: 8.23.1
   # Astro and Vitest resolve Vite 8.3.3, which carries GHSA-p4f5-76q4-ffq7
   # (CVE-2026-140097). 8.3.7 is the patched release of the same minor line.
   vite: 8.3.7
