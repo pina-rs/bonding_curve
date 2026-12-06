@@ -1,0 +1,404 @@
+{
+	"schema_version": "0.11",
+	"kind": "monochange.releaseRecord",
+	"created_at": "2026-12-06T08:17:57Z",
+	"command": "release",
+	"version": "0.3.0",
+	"versions": {
+		"bonding_curve": "0.3.0"
+	},
+	"release_targets": [
+		{
+			"id": "bonding_curve",
+			"kind": "group",
+			"version": "0.3.0",
+			"version_format": "primary",
+			"tag": true,
+			"release": true,
+			"tag_name": "v0.3.0",
+			"rendered_title": "v0.3.0 (2026-12-06)",
+			"rendered_changelog_title": "[0.3.0](https://github.com/pina-rs/bonding_curve/releases/tag/v0.3.0) (2026-12-06)",
+			"members": [
+				"pina_bonding_curve_program",
+				"pina_bonding_curve_cpi",
+				"pina_bonding_curve_client",
+				"pina_bonding_curve_cli",
+				"pina_bonding_curve_client_typescript",
+				"pina_bonding_curve_client_dart"
+			]
+		}
+	],
+	"released_packages": [
+		"@pina-rs/bonding-curve",
+		"pina_bonding_curve",
+		"pina_bonding_curve_cli",
+		"pina_bonding_curve_client",
+		"pina_bonding_curve_cpi"
+	],
+	"changed_files": [
+		"Cargo.lock",
+		"Cargo.toml",
+		"changelog.md",
+		"clients/cpi/pina_bonding_curve/Cargo.toml",
+		"clients/cpi/pina_bonding_curve/README.md",
+		"clients/dart/README.md",
+		"clients/dart/pubspec.yaml",
+		"clients/rust/pina_bonding_curve/Cargo.toml",
+		"clients/rust/pina_bonding_curve/README.md",
+		"clients/typescript/pina_bonding_curve/package.json",
+		"crates/pina_bonding_curve_cli/Cargo.toml",
+		"docs/cpi.md",
+		"docs/dart.md",
+		"docs/rust-client.md",
+		"programs/pina_bonding_curve/Cargo.toml",
+		"release-notes/v0.3.0.md"
+	],
+	"package_publications": [
+		{
+			"package": "pina_bonding_curve_cli",
+			"ecosystem": "cargo",
+			"registry": "crates_io",
+			"version": "0.3.0",
+			"mode": "builtin",
+			"trusted_publishing": {
+				"enabled": true,
+				"mode": "required",
+				"repository": "pina-rs/bonding_curve",
+				"workflow": "publish.yml",
+				"environment": "publisher"
+			}
+		},
+		{
+			"package": "pina_bonding_curve_client",
+			"ecosystem": "cargo",
+			"registry": "crates_io",
+			"version": "0.3.0",
+			"mode": "builtin",
+			"trusted_publishing": {
+				"enabled": true,
+				"mode": "required",
+				"repository": "pina-rs/bonding_curve",
+				"workflow": "publish.yml",
+				"environment": "publisher"
+			}
+		},
+		{
+			"package": "pina_bonding_curve_client_dart",
+			"ecosystem": "dart",
+			"registry": "pub_dev",
+			"version": "0.3.0",
+			"mode": "builtin",
+			"trusted_publishing": {
+				"enabled": true,
+				"mode": "required",
+				"repository": "pina-rs/bonding_curve",
+				"workflow": "publish.yml",
+				"environment": "publisher"
+			}
+		},
+		{
+			"package": "pina_bonding_curve_client_typescript",
+			"ecosystem": "npm",
+			"registry": "npm",
+			"version": "0.3.0",
+			"mode": "builtin",
+			"trusted_publishing": {
+				"enabled": true,
+				"mode": "required",
+				"repository": "pina-rs/bonding_curve",
+				"workflow": "publish.yml",
+				"environment": "publisher"
+			}
+		},
+		{
+			"package": "pina_bonding_curve_cpi",
+			"ecosystem": "cargo",
+			"registry": "crates_io",
+			"version": "0.3.0",
+			"mode": "builtin",
+			"trusted_publishing": {
+				"enabled": true,
+				"mode": "required",
+				"repository": "pina-rs/bonding_curve",
+				"workflow": "publish.yml",
+				"environment": "publisher"
+			}
+		}
+	],
+	"updated_changelogs": [
+		"changelog.md",
+		"release-notes/v0.3.0.md"
+	],
+	"deleted_changesets": [
+		".changeset/pina-0.26.0-user.md",
+		".changeset/pina-0.26.0.md"
+	],
+	"changesets": [
+		{
+			"path": ".changeset/pina-0.26.0-user.md",
+			"summary": "Update your Pina dependency before upgrading",
+			"details": "##### User impact\n\nIf you call the bonding curve from your own Solana program with the `pina_bonding_curve_cpi` crate, switch your `pina` dependency to `=0.26.0` before you upgrade to this release. Programs that still use Pina 0.25 will stop compiling with the new crate. The program's on-chain behavior, accounts and instructions are unchanged, so nothing needs to change on the network.",
+			"targets": [
+				{
+					"id": "bonding_curve",
+					"kind": "group",
+					"bump": "none",
+					"origin": "direct-change",
+					"evidence_refs": [],
+					"change_type": "user"
+				}
+			],
+			"context": {
+				"provider": "github",
+				"host": "github.com",
+				"capabilities": {
+					"commit_web_urls": true,
+					"actor_profiles": true,
+					"review_request_lookup": true,
+					"related_issues": true,
+					"issue_comments": true
+				},
+				"introduced": {
+					"actor": {
+						"provider": "github",
+						"host": "github.com",
+						"id": null,
+						"login": "ifiokjr",
+						"display_name": "ifiokjr",
+						"url": "https://github.com/ifiokjr",
+						"source": "review_request_author"
+					},
+					"commit": {
+						"provider": "github",
+						"host": "github.com",
+						"sha": "824292147eda1ca2b6ed8f2446adc94d520de38c",
+						"short_sha": "8242921",
+						"url": "https://github.com/pina-rs/bonding_curve/commit/824292147eda1ca2b6ed8f2446adc94d520de38c",
+						"authored_at": "2026-12-06T08:14:31Z",
+						"committed_at": "2026-12-06T08:14:31Z",
+						"author_name": "Ifiok Jr.",
+						"author_email": "1160934+ifiokjr@users.noreply.github.com"
+					},
+					"review_request": {
+						"provider": "github",
+						"host": "github.com",
+						"kind": "pull_request",
+						"id": "#44",
+						"title": "fix(changeset): release the Pina 0.26 update as breaking",
+						"url": "https://github.com/pina-rs/bonding_curve/pull/44",
+						"author": {
+							"provider": "github",
+							"host": "github.com",
+							"id": null,
+							"login": "ifiokjr",
+							"display_name": "ifiokjr",
+							"url": "https://github.com/ifiokjr",
+							"source": "review_request_author"
+						}
+					}
+				},
+				"last_updated": {
+					"actor": {
+						"provider": "github",
+						"host": "github.com",
+						"id": null,
+						"login": "ifiokjr",
+						"display_name": "ifiokjr",
+						"url": "https://github.com/ifiokjr",
+						"source": "review_request_author"
+					},
+					"commit": {
+						"provider": "github",
+						"host": "github.com",
+						"sha": "824292147eda1ca2b6ed8f2446adc94d520de38c",
+						"short_sha": "8242921",
+						"url": "https://github.com/pina-rs/bonding_curve/commit/824292147eda1ca2b6ed8f2446adc94d520de38c",
+						"authored_at": "2026-12-06T08:14:31Z",
+						"committed_at": "2026-12-06T08:14:31Z",
+						"author_name": "Ifiok Jr.",
+						"author_email": "1160934+ifiokjr@users.noreply.github.com"
+					},
+					"review_request": {
+						"provider": "github",
+						"host": "github.com",
+						"kind": "pull_request",
+						"id": "#44",
+						"title": "fix(changeset): release the Pina 0.26 update as breaking",
+						"url": "https://github.com/pina-rs/bonding_curve/pull/44",
+						"author": {
+							"provider": "github",
+							"host": "github.com",
+							"id": null,
+							"login": "ifiokjr",
+							"display_name": "ifiokjr",
+							"url": "https://github.com/ifiokjr",
+							"source": "review_request_author"
+						}
+					}
+				},
+				"related_issues": []
+			}
+		},
+		{
+			"path": ".changeset/pina-0.26.0.md",
+			"summary": "Update Pina to 0.26.0 and the vendored AMM to 0.2.2",
+			"details": "Track Pina 0.26.0 across the program, clients, CLI and Surfpool tests, and regenerate every checked-in client with its CLI. The vendored `pina_amm` CPI crate is re-imported from `pina-rs/amm` v0.2.2 (`0a7dcf8f`), which moves it onto Pina 0.26 without changing the AMM instruction or account interface. Pina 0.26 upgrades the Pinocchio suite to 0.12, defaults `pina_test` to Transaction v1, and switches the entrypoints to the SIMD-0449 account-pointer table, so the Surfpool harness now enables that feature and uses `surfpool-sdk` 1.9.0.\n\n**Breaking:** the published `pina_bonding_curve_cpi` crate's instruction builders take `pina` account views in their public signatures, and the workspace pins `pina` to `=0.26.0`. Callers must use `pina = \"=0.26.0\"` with this release; mixing it with Pina 0.25 resolves two incompatible `pina` versions. The on-chain instruction and account layouts are unchanged. The regenerated TypeScript codec module also adds bounded-bytes helpers.",
+			"targets": [
+				{
+					"id": "bonding_curve",
+					"kind": "group",
+					"bump": "major",
+					"origin": "direct-change",
+					"evidence_refs": [],
+					"change_type": "breaking"
+				}
+			],
+			"context": {
+				"provider": "github",
+				"host": "github.com",
+				"capabilities": {
+					"commit_web_urls": true,
+					"actor_profiles": true,
+					"review_request_lookup": true,
+					"related_issues": true,
+					"issue_comments": true
+				},
+				"introduced": {
+					"actor": {
+						"provider": "github",
+						"host": "github.com",
+						"id": null,
+						"login": "ifiokjr",
+						"display_name": "ifiokjr",
+						"url": "https://github.com/ifiokjr",
+						"source": "review_request_author"
+					},
+					"commit": {
+						"provider": "github",
+						"host": "github.com",
+						"sha": "bd0d0a00ed0d354a60acf77ee9da23a98a3f8e3a",
+						"short_sha": "bd0d0a0",
+						"url": "https://github.com/pina-rs/bonding_curve/commit/bd0d0a00ed0d354a60acf77ee9da23a98a3f8e3a",
+						"authored_at": "2026-12-06T04:25:27Z",
+						"committed_at": "2026-12-06T04:25:27Z",
+						"author_name": "Ifiok Jr.",
+						"author_email": "1160934+ifiokjr@users.noreply.github.com"
+					},
+					"review_request": {
+						"provider": "github",
+						"host": "github.com",
+						"kind": "pull_request",
+						"id": "#42",
+						"title": "chore(deps): update pina to 0.26.0",
+						"url": "https://github.com/pina-rs/bonding_curve/pull/42",
+						"author": {
+							"provider": "github",
+							"host": "github.com",
+							"id": null,
+							"login": "ifiokjr",
+							"display_name": "ifiokjr",
+							"url": "https://github.com/ifiokjr",
+							"source": "review_request_author"
+						}
+					}
+				},
+				"last_updated": {
+					"actor": {
+						"provider": "github",
+						"host": "github.com",
+						"id": null,
+						"login": "ifiokjr",
+						"display_name": "ifiokjr",
+						"url": "https://github.com/ifiokjr",
+						"source": "review_request_author"
+					},
+					"commit": {
+						"provider": "github",
+						"host": "github.com",
+						"sha": "824292147eda1ca2b6ed8f2446adc94d520de38c",
+						"short_sha": "8242921",
+						"url": "https://github.com/pina-rs/bonding_curve/commit/824292147eda1ca2b6ed8f2446adc94d520de38c",
+						"authored_at": "2026-12-06T08:14:31Z",
+						"committed_at": "2026-12-06T08:14:31Z",
+						"author_name": "Ifiok Jr.",
+						"author_email": "1160934+ifiokjr@users.noreply.github.com"
+					},
+					"review_request": {
+						"provider": "github",
+						"host": "github.com",
+						"kind": "pull_request",
+						"id": "#44",
+						"title": "fix(changeset): release the Pina 0.26 update as breaking",
+						"url": "https://github.com/pina-rs/bonding_curve/pull/44",
+						"author": {
+							"provider": "github",
+							"host": "github.com",
+							"id": null,
+							"login": "ifiokjr",
+							"display_name": "ifiokjr",
+							"url": "https://github.com/ifiokjr",
+							"source": "review_request_author"
+						}
+					}
+				},
+				"related_issues": []
+			}
+		}
+	],
+	"changelogs": [
+		{
+			"owner_id": "bonding_curve",
+			"owner_kind": "group",
+			"output": "default",
+			"stream": "default",
+			"path": "changelog.md",
+			"format": "keep_a_changelog",
+			"notes": {
+				"title": "[0.3.0](https://github.com/pina-rs/bonding_curve/releases/tag/v0.3.0) (2026-12-06)",
+				"summary": [
+					"Grouped release for `bonding_curve`."
+				],
+				"sections": [
+					{
+						"title": "Breaking changes",
+						"collapsed": false,
+						"entries": [
+							"#### Update Pina to 0.26.0 and the vendored AMM to 0.2.2\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #42](https://github.com/pina-rs/bonding_curve/pull/42)\n\nTrack Pina 0.26.0 across the program, clients, CLI and Surfpool tests, and regenerate every checked-in client with its CLI. The vendored `pina_amm` CPI crate is re-imported from `pina-rs/amm` v0.2.2 (`0a7dcf8f`), which moves it onto Pina 0.26 without changing the AMM instruction or account interface. Pina 0.26 upgrades the Pinocchio suite to 0.12, defaults `pina_test` to Transaction v1, and switches the entrypoints to the SIMD-0449 account-pointer table, so the Surfpool harness now enables that feature and uses `surfpool-sdk` 1.9.0.\n\n**Breaking:** the published `pina_bonding_curve_cpi` crate's instruction builders take `pina` account views in their public signatures, and the workspace pins `pina` to `=0.26.0`. Callers must use `pina = \"=0.26.0\"` with this release; mixing it with Pina 0.25 resolves two incompatible `pina` versions. The on-chain instruction and account layouts are unchanged. The regenerated TypeScript codec module also adds bounded-bytes helpers."
+						]
+					}
+				]
+			},
+			"rendered": "## [0.3.0](https://github.com/pina-rs/bonding_curve/releases/tag/v0.3.0) (2026-12-06)\n\nGrouped release for `bonding_curve`.\n\n### Breaking changes\n\n#### Update Pina to 0.26.0 and the vendored AMM to 0.2.2\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #42](https://github.com/pina-rs/bonding_curve/pull/42)\n\nTrack Pina 0.26.0 across the program, clients, CLI and Surfpool tests, and regenerate every checked-in client with its CLI. The vendored `pina_amm` CPI crate is re-imported from `pina-rs/amm` v0.2.2 (`0a7dcf8f`), which moves it onto Pina 0.26 without changing the AMM instruction or account interface. Pina 0.26 upgrades the Pinocchio suite to 0.12, defaults `pina_test` to Transaction v1, and switches the entrypoints to the SIMD-0449 account-pointer table, so the Surfpool harness now enables that feature and uses `surfpool-sdk` 1.9.0.\n\n**Breaking:** the published `pina_bonding_curve_cpi` crate's instruction builders take `pina` account views in their public signatures, and the workspace pins `pina` to `=0.26.0`. Callers must use `pina = \"=0.26.0\"` with this release; mixing it with Pina 0.25 resolves two incompatible `pina` versions. The on-chain instruction and account layouts are unchanged. The regenerated TypeScript codec module also adds bounded-bytes helpers."
+		},
+		{
+			"owner_id": "bonding_curve",
+			"owner_kind": "group",
+			"output": "user",
+			"stream": "user",
+			"path": "release-notes/v0.3.0.md",
+			"format": "monochange",
+			"notes": {
+				"title": "[0.3.0](https://github.com/pina-rs/bonding_curve/releases/tag/v0.3.0) (2026-12-06)",
+				"summary": [
+					"Grouped release for `bonding_curve`."
+				],
+				"sections": [
+					{
+						"title": "What's new",
+						"collapsed": false,
+						"entries": [
+							"#### Update your Pina dependency before upgrading\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #44](https://github.com/pina-rs/bonding_curve/pull/44)\n\n##### User impact\n\nIf you call the bonding curve from your own Solana program with the `pina_bonding_curve_cpi` crate, switch your `pina` dependency to `=0.26.0` before you upgrade to this release. Programs that still use Pina 0.25 will stop compiling with the new crate. The program's on-chain behavior, accounts and instructions are unchanged, so nothing needs to change on the network."
+						]
+					}
+				]
+			},
+			"rendered": "## [0.3.0](https://github.com/pina-rs/bonding_curve/releases/tag/v0.3.0) (2026-12-06)\n\nGrouped release for `bonding_curve`.\n\n### What's new\n\n#### Update your Pina dependency before upgrading\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #44](https://github.com/pina-rs/bonding_curve/pull/44)\n\n##### User impact\n\nIf you call the bonding curve from your own Solana program with the `pina_bonding_curve_cpi` crate, switch your `pina` dependency to `=0.26.0` before you upgrade to this release. Programs that still use Pina 0.25 will stop compiling with the new crate. The program's on-chain behavior, accounts and instructions are unchanged, so nothing needs to change on the network."
+		}
+	],
+	"provider": {
+		"kind": "github",
+		"owner": "pina-rs",
+		"repo": "bonding_curve",
+		"host": null
+	}
+}

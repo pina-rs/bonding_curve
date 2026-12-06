@@ -4,7 +4,7 @@
 
 ```toml
 [dependencies]
-pina_bonding_curve_cpi = "0.2.2"
+pina_bonding_curve_cpi = "0.3.0"
 ```
 
 ```rust
