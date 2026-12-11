@@ -88,6 +88,7 @@ skip_labels = ["release", "dependencies"]
 comment_on_failure = false
 ignored_paths = [
 	"**/tests/**",
+	"**/pubspec.lock",
 	"**/*.md",
 	"docs/**",
 	".github/**",
@@ -118,9 +119,9 @@ inputs = [
 ]
 steps = [
 	{ name = "prepare release", type = "PrepareRelease", allow_empty_changesets = true, inputs = { format = "json" } },
-	{ name = "format release commit", type = "Command", shell = "bash", command = "dprint fmt --allow-no-files", when = "{{ number_of_changesets > 0 }}" },
-	{ name = "commit release", type = "CommitRelease", inputs = { stage_all = true, no_verify = true }, when = "{{ number_of_changesets > 0 }}" },
-	{ name = "open release request", type = "OpenReleaseRequest", inputs = { stage_all = true, no_verify = true }, when = "{{ number_of_changesets > 0 && inputs.create_pr }}" },
+	{ name = "format release commit", type = "Command", shell = "bash", command = "dprint fmt --allow-no-files", when = "{{ released_packages_list | length > 0 }}" },
+	{ name = "commit release", type = "CommitRelease", inputs = { stage_all = true, no_verify = true }, when = "{{ released_packages_list | length > 0 }}" },
+	{ name = "open release request", type = "OpenReleaseRequest", inputs = { stage_all = true, no_verify = true }, when = "{{ released_packages_list | length > 0 && inputs.create_pr }}" },
 ]
 
 # The on-chain program deploys through `pina deploy`, never a registry.
