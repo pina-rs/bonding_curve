@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0](https://github.com/pina-rs/bonding_curve/releases/tag/v0.4.0) (2026-12-18)
+
+Grouped release for `bonding_curve`.
+
+### Breaking changes
+
+#### Update Pina to 0.26.1 and remove unused TypeScript codecs
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #46](https://github.com/pina-rs/bonding_curve/pull/46)
+
+Pin `pina` and the Surfpool harness's `pina_test` to `=0.26.1`. The development shell now uses the matching Pina CLI for client generation. The program's account layouts and instruction formats are unchanged.
+
+The generated TypeScript client no longer exports unused helpers such as `getPinaPodBoundedStringEncoder` and `getPinaPodBoundedStringDecoder` from `pinaPodCodecs.ts`. Use `getLaunchDecoder()` to decode launch accounts. For standalone strings, use a codec that preserves the original UTF-8 byte limit and rejects strings that do not round-trip through UTF-8, including strings with lone surrogates.
+
 ## [0.3.0](https://github.com/pina-rs/bonding_curve/releases/tag/v0.3.0) (2026-12-06)
 
 Grouped release for `bonding_curve`.

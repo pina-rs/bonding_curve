@@ -5,7 +5,7 @@
 ```toml
 [dependencies]
 pina = { version = "0.26", default-features = false, features = ["derive", "token"] }
-pina_bonding_curve_cpi = "0.3.0"
+pina_bonding_curve_cpi = "0.4.0"
 ```
 
 The crate itself needs no `pina` features. The examples below use `derive` for `#[derive(Accounts)]` and `#[pda]`, and `token` to read token accounts.
