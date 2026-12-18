@@ -145,7 +145,8 @@ export async function fetchAllMaybeLaunch(
   config?: FetchAccountsConfig,
 ): Promise<MaybeAccount<Launch>[]> {
   const maybeAccounts = await fetchEncodedAccounts(rpc, addresses, config);
-  return maybeAccounts.map((maybeAccount) => decodeLaunch(maybeAccount));
+  const decoder = getLaunchDecoder();
+	return maybeAccounts.map((maybeAccount) => decodeAccount(maybeAccount, decoder));
 }
 
 export async function fetchLaunchFromSeeds(
