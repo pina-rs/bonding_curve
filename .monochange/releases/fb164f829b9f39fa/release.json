@@ -1,0 +1,404 @@
+{
+	"schema_version": "0.12",
+	"kind": "monochange.releaseRecord",
+	"created_at": "2026-12-18T08:41:55Z",
+	"command": "release",
+	"version": "0.4.0",
+	"versions": {
+		"bonding_curve": "0.4.0"
+	},
+	"release_targets": [
+		{
+			"id": "bonding_curve",
+			"kind": "group",
+			"version": "0.4.0",
+			"version_format": "primary",
+			"tag": true,
+			"release": true,
+			"tag_name": "v0.4.0",
+			"rendered_title": "v0.4.0 (2026-12-18)",
+			"rendered_changelog_title": "[0.4.0](https://github.com/pina-rs/bonding_curve/releases/tag/v0.4.0) (2026-12-18)",
+			"members": [
+				"pina_bonding_curve_program",
+				"pina_bonding_curve_cpi",
+				"pina_bonding_curve_client",
+				"pina_bonding_curve_cli",
+				"pina_bonding_curve_client_typescript",
+				"pina_bonding_curve_client_dart"
+			]
+		}
+	],
+	"released_packages": [
+		"@pina-rs/bonding-curve",
+		"pina_bonding_curve",
+		"pina_bonding_curve_cli",
+		"pina_bonding_curve_client",
+		"pina_bonding_curve_cpi"
+	],
+	"changed_files": [
+		"Cargo.lock",
+		"Cargo.toml",
+		"changelog.md",
+		"clients/cpi/pina_bonding_curve/Cargo.toml",
+		"clients/cpi/pina_bonding_curve/README.md",
+		"clients/dart/README.md",
+		"clients/dart/pubspec.yaml",
+		"clients/rust/pina_bonding_curve/Cargo.toml",
+		"clients/rust/pina_bonding_curve/README.md",
+		"clients/typescript/pina_bonding_curve/package.json",
+		"crates/pina_bonding_curve_cli/Cargo.toml",
+		"docs/cpi.md",
+		"docs/dart.md",
+		"docs/rust-client.md",
+		"programs/pina_bonding_curve/Cargo.toml",
+		"release-notes/v0.4.0.md"
+	],
+	"package_publications": [
+		{
+			"package": "pina_bonding_curve_cli",
+			"ecosystem": "cargo",
+			"registry": "crates_io",
+			"version": "0.4.0",
+			"mode": "builtin",
+			"trusted_publishing": {
+				"enabled": true,
+				"mode": "required",
+				"repository": "pina-rs/bonding_curve",
+				"workflow": "publish.yml",
+				"environment": "publisher"
+			}
+		},
+		{
+			"package": "pina_bonding_curve_client",
+			"ecosystem": "cargo",
+			"registry": "crates_io",
+			"version": "0.4.0",
+			"mode": "builtin",
+			"trusted_publishing": {
+				"enabled": true,
+				"mode": "required",
+				"repository": "pina-rs/bonding_curve",
+				"workflow": "publish.yml",
+				"environment": "publisher"
+			}
+		},
+		{
+			"package": "pina_bonding_curve_client_dart",
+			"ecosystem": "dart",
+			"registry": "pub_dev",
+			"version": "0.4.0",
+			"mode": "builtin",
+			"trusted_publishing": {
+				"enabled": true,
+				"mode": "required",
+				"repository": "pina-rs/bonding_curve",
+				"workflow": "publish.yml",
+				"environment": "publisher"
+			}
+		},
+		{
+			"package": "pina_bonding_curve_client_typescript",
+			"ecosystem": "npm",
+			"registry": "npm",
+			"version": "0.4.0",
+			"mode": "builtin",
+			"trusted_publishing": {
+				"enabled": true,
+				"mode": "required",
+				"repository": "pina-rs/bonding_curve",
+				"workflow": "publish.yml",
+				"environment": "publisher"
+			}
+		},
+		{
+			"package": "pina_bonding_curve_cpi",
+			"ecosystem": "cargo",
+			"registry": "crates_io",
+			"version": "0.4.0",
+			"mode": "builtin",
+			"trusted_publishing": {
+				"enabled": true,
+				"mode": "required",
+				"repository": "pina-rs/bonding_curve",
+				"workflow": "publish.yml",
+				"environment": "publisher"
+			}
+		}
+	],
+	"updated_changelogs": [
+		"changelog.md",
+		"release-notes/v0.4.0.md"
+	],
+	"deleted_changesets": [
+		".changeset/pina-0.26.1-user.md",
+		".changeset/pina-0.26.1.md"
+	],
+	"changesets": [
+		{
+			"path": ".changeset/pina-0.26.1-user.md",
+			"summary": "Update Rust pins and TypeScript imports",
+			"details": "##### User impact\n\nIf your program pins Pina to `=0.26.0`, update that pin to `=0.26.1` when you upgrade the Rust or CPI client. A `\"0.26\"` requirement already allows this version.\n\nIf you imported helpers such as `getPinaPodBoundedStringDecoder` directly from `pinaPodCodecs.ts`, switch to `getLaunchDecoder()` for launch accounts. The account bytes and instruction formats are unchanged.",
+			"targets": [
+				{
+					"id": "bonding_curve",
+					"kind": "group",
+					"bump": "none",
+					"origin": "direct-change",
+					"evidence_refs": [],
+					"change_type": "user"
+				}
+			],
+			"context": {
+				"provider": "github",
+				"host": "github.com",
+				"capabilities": {
+					"commit_web_urls": true,
+					"actor_profiles": true,
+					"review_request_lookup": true,
+					"related_issues": true,
+					"issue_comments": true
+				},
+				"introduced": {
+					"actor": {
+						"provider": "github",
+						"host": "github.com",
+						"id": null,
+						"login": "ifiokjr",
+						"display_name": "ifiokjr",
+						"url": "https://github.com/ifiokjr",
+						"source": "review_request_author"
+					},
+					"commit": {
+						"provider": "github",
+						"host": "github.com",
+						"sha": "4fd35c430954cae23b53d17fb739f63a0bda45ba",
+						"short_sha": "4fd35c4",
+						"url": "https://github.com/pina-rs/bonding_curve/commit/4fd35c430954cae23b53d17fb739f63a0bda45ba",
+						"authored_at": "2026-12-18T08:37:41Z",
+						"committed_at": "2026-12-18T08:37:41Z",
+						"author_name": "Ifiok Jr.",
+						"author_email": "1160934+ifiokjr@users.noreply.github.com"
+					},
+					"review_request": {
+						"provider": "github",
+						"host": "github.com",
+						"kind": "pull_request",
+						"id": "#46",
+						"title": "chore(deps): update Pina to 0.26.1",
+						"url": "https://github.com/pina-rs/bonding_curve/pull/46",
+						"author": {
+							"provider": "github",
+							"host": "github.com",
+							"id": null,
+							"login": "ifiokjr",
+							"display_name": "ifiokjr",
+							"url": "https://github.com/ifiokjr",
+							"source": "review_request_author"
+						}
+					}
+				},
+				"last_updated": {
+					"actor": {
+						"provider": "github",
+						"host": "github.com",
+						"id": null,
+						"login": "ifiokjr",
+						"display_name": "ifiokjr",
+						"url": "https://github.com/ifiokjr",
+						"source": "review_request_author"
+					},
+					"commit": {
+						"provider": "github",
+						"host": "github.com",
+						"sha": "4fd35c430954cae23b53d17fb739f63a0bda45ba",
+						"short_sha": "4fd35c4",
+						"url": "https://github.com/pina-rs/bonding_curve/commit/4fd35c430954cae23b53d17fb739f63a0bda45ba",
+						"authored_at": "2026-12-18T08:37:41Z",
+						"committed_at": "2026-12-18T08:37:41Z",
+						"author_name": "Ifiok Jr.",
+						"author_email": "1160934+ifiokjr@users.noreply.github.com"
+					},
+					"review_request": {
+						"provider": "github",
+						"host": "github.com",
+						"kind": "pull_request",
+						"id": "#46",
+						"title": "chore(deps): update Pina to 0.26.1",
+						"url": "https://github.com/pina-rs/bonding_curve/pull/46",
+						"author": {
+							"provider": "github",
+							"host": "github.com",
+							"id": null,
+							"login": "ifiokjr",
+							"display_name": "ifiokjr",
+							"url": "https://github.com/ifiokjr",
+							"source": "review_request_author"
+						}
+					}
+				},
+				"related_issues": []
+			}
+		},
+		{
+			"path": ".changeset/pina-0.26.1.md",
+			"summary": "Update Pina to 0.26.1 and remove unused TypeScript codecs",
+			"details": "Pin `pina` and the Surfpool harness's `pina_test` to `=0.26.1`. The development shell now uses the matching Pina CLI for client generation. The program's account layouts and instruction formats are unchanged.\n\nThe generated TypeScript client no longer exports unused helpers such as `getPinaPodBoundedStringEncoder` and `getPinaPodBoundedStringDecoder` from `pinaPodCodecs.ts`. Use `getLaunchDecoder()` to decode launch accounts. For standalone strings, use a codec that preserves the original UTF-8 byte limit and rejects strings that do not round-trip through UTF-8, including strings with lone surrogates.",
+			"targets": [
+				{
+					"id": "bonding_curve",
+					"kind": "group",
+					"bump": "major",
+					"origin": "direct-change",
+					"evidence_refs": [],
+					"change_type": "breaking"
+				}
+			],
+			"context": {
+				"provider": "github",
+				"host": "github.com",
+				"capabilities": {
+					"commit_web_urls": true,
+					"actor_profiles": true,
+					"review_request_lookup": true,
+					"related_issues": true,
+					"issue_comments": true
+				},
+				"introduced": {
+					"actor": {
+						"provider": "github",
+						"host": "github.com",
+						"id": null,
+						"login": "ifiokjr",
+						"display_name": "ifiokjr",
+						"url": "https://github.com/ifiokjr",
+						"source": "review_request_author"
+					},
+					"commit": {
+						"provider": "github",
+						"host": "github.com",
+						"sha": "4fd35c430954cae23b53d17fb739f63a0bda45ba",
+						"short_sha": "4fd35c4",
+						"url": "https://github.com/pina-rs/bonding_curve/commit/4fd35c430954cae23b53d17fb739f63a0bda45ba",
+						"authored_at": "2026-12-18T08:37:41Z",
+						"committed_at": "2026-12-18T08:37:41Z",
+						"author_name": "Ifiok Jr.",
+						"author_email": "1160934+ifiokjr@users.noreply.github.com"
+					},
+					"review_request": {
+						"provider": "github",
+						"host": "github.com",
+						"kind": "pull_request",
+						"id": "#46",
+						"title": "chore(deps): update Pina to 0.26.1",
+						"url": "https://github.com/pina-rs/bonding_curve/pull/46",
+						"author": {
+							"provider": "github",
+							"host": "github.com",
+							"id": null,
+							"login": "ifiokjr",
+							"display_name": "ifiokjr",
+							"url": "https://github.com/ifiokjr",
+							"source": "review_request_author"
+						}
+					}
+				},
+				"last_updated": {
+					"actor": {
+						"provider": "github",
+						"host": "github.com",
+						"id": null,
+						"login": "ifiokjr",
+						"display_name": "ifiokjr",
+						"url": "https://github.com/ifiokjr",
+						"source": "review_request_author"
+					},
+					"commit": {
+						"provider": "github",
+						"host": "github.com",
+						"sha": "4fd35c430954cae23b53d17fb739f63a0bda45ba",
+						"short_sha": "4fd35c4",
+						"url": "https://github.com/pina-rs/bonding_curve/commit/4fd35c430954cae23b53d17fb739f63a0bda45ba",
+						"authored_at": "2026-12-18T08:37:41Z",
+						"committed_at": "2026-12-18T08:37:41Z",
+						"author_name": "Ifiok Jr.",
+						"author_email": "1160934+ifiokjr@users.noreply.github.com"
+					},
+					"review_request": {
+						"provider": "github",
+						"host": "github.com",
+						"kind": "pull_request",
+						"id": "#46",
+						"title": "chore(deps): update Pina to 0.26.1",
+						"url": "https://github.com/pina-rs/bonding_curve/pull/46",
+						"author": {
+							"provider": "github",
+							"host": "github.com",
+							"id": null,
+							"login": "ifiokjr",
+							"display_name": "ifiokjr",
+							"url": "https://github.com/ifiokjr",
+							"source": "review_request_author"
+						}
+					}
+				},
+				"related_issues": []
+			}
+		}
+	],
+	"changelogs": [
+		{
+			"owner_id": "bonding_curve",
+			"owner_kind": "group",
+			"output": "default",
+			"stream": "default",
+			"path": "changelog.md",
+			"format": "keep_a_changelog",
+			"notes": {
+				"title": "[0.4.0](https://github.com/pina-rs/bonding_curve/releases/tag/v0.4.0) (2026-12-18)",
+				"summary": [
+					"Grouped release for `bonding_curve`."
+				],
+				"sections": [
+					{
+						"title": "Breaking changes",
+						"collapsed": false,
+						"entries": [
+							"#### Update Pina to 0.26.1 and remove unused TypeScript codecs\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #46](https://github.com/pina-rs/bonding_curve/pull/46)\n\nPin `pina` and the Surfpool harness's `pina_test` to `=0.26.1`. The development shell now uses the matching Pina CLI for client generation. The program's account layouts and instruction formats are unchanged.\n\nThe generated TypeScript client no longer exports unused helpers such as `getPinaPodBoundedStringEncoder` and `getPinaPodBoundedStringDecoder` from `pinaPodCodecs.ts`. Use `getLaunchDecoder()` to decode launch accounts. For standalone strings, use a codec that preserves the original UTF-8 byte limit and rejects strings that do not round-trip through UTF-8, including strings with lone surrogates."
+						]
+					}
+				]
+			},
+			"rendered": "## [0.4.0](https://github.com/pina-rs/bonding_curve/releases/tag/v0.4.0) (2026-12-18)\n\nGrouped release for `bonding_curve`.\n\n### Breaking changes\n\n#### Update Pina to 0.26.1 and remove unused TypeScript codecs\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #46](https://github.com/pina-rs/bonding_curve/pull/46)\n\nPin `pina` and the Surfpool harness's `pina_test` to `=0.26.1`. The development shell now uses the matching Pina CLI for client generation. The program's account layouts and instruction formats are unchanged.\n\nThe generated TypeScript client no longer exports unused helpers such as `getPinaPodBoundedStringEncoder` and `getPinaPodBoundedStringDecoder` from `pinaPodCodecs.ts`. Use `getLaunchDecoder()` to decode launch accounts. For standalone strings, use a codec that preserves the original UTF-8 byte limit and rejects strings that do not round-trip through UTF-8, including strings with lone surrogates."
+		},
+		{
+			"owner_id": "bonding_curve",
+			"owner_kind": "group",
+			"output": "user",
+			"stream": "user",
+			"path": "release-notes/v0.4.0.md",
+			"format": "monochange",
+			"notes": {
+				"title": "[0.4.0](https://github.com/pina-rs/bonding_curve/releases/tag/v0.4.0) (2026-12-18)",
+				"summary": [
+					"Grouped release for `bonding_curve`."
+				],
+				"sections": [
+					{
+						"title": "What's new",
+						"collapsed": false,
+						"entries": [
+							"#### Update Rust pins and TypeScript imports\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #46](https://github.com/pina-rs/bonding_curve/pull/46)\n\n##### User impact\n\nIf your program pins Pina to `=0.26.0`, update that pin to `=0.26.1` when you upgrade the Rust or CPI client. A `\"0.26\"` requirement already allows this version.\n\nIf you imported helpers such as `getPinaPodBoundedStringDecoder` directly from `pinaPodCodecs.ts`, switch to `getLaunchDecoder()` for launch accounts. The account bytes and instruction formats are unchanged."
+						]
+					}
+				]
+			},
+			"rendered": "## [0.4.0](https://github.com/pina-rs/bonding_curve/releases/tag/v0.4.0) (2026-12-18)\n\nGrouped release for `bonding_curve`.\n\n### What's new\n\n#### Update Rust pins and TypeScript imports\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #46](https://github.com/pina-rs/bonding_curve/pull/46)\n\n##### User impact\n\nIf your program pins Pina to `=0.26.0`, update that pin to `=0.26.1` when you upgrade the Rust or CPI client. A `\"0.26\"` requirement already allows this version.\n\nIf you imported helpers such as `getPinaPodBoundedStringDecoder` directly from `pinaPodCodecs.ts`, switch to `getLaunchDecoder()` for launch accounts. The account bytes and instruction formats are unchanged."
+		}
+	],
+	"provider": {
+		"kind": "github",
+		"owner": "pina-rs",
+		"repo": "bonding_curve",
+		"host": null
+	}
+}
