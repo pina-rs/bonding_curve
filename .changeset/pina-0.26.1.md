@@ -1,7 +1,9 @@
 ---
-bonding_curve: fix
+bonding_curve: breaking
 ---
 
-# Update the program and Rust clients to Pina 0.26.1
+# Update Pina to 0.26.1 and remove unused TypeScript codecs
 
 Pin `pina` and the Surfpool harness's `pina_test` to `=0.26.1`. The development shell now uses the matching Pina CLI for client generation. The program's account layouts and instruction formats are unchanged.
+
+The generated TypeScript client no longer exports unused helpers such as `getPinaPodBoundedStringEncoder` and `getPinaPodBoundedStringDecoder` from `pinaPodCodecs.ts`. Use `getLaunchDecoder()` to decode launch accounts. For standalone strings, provide your own codec with the same length bounds.
