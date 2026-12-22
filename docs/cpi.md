@@ -162,7 +162,11 @@ fn balance_of(
 	token_program: &AccountView,
 	owner: &Address,
 ) -> Result<u64, ProgramError> {
-	let token = account.as_token_account_for_program(token_program.address())?;
+	// Accept a plain token account or an associated token account, whose only
+	// Token-2022 extension is `ImmutableOwner`. Reject every other extension.
+	let token = account
+		.as_token_account_for_program(token_program.address())?
+		.assert_ata_default_extensions()?;
 	if token.owner() != owner {
 		return Err(ProgramError::IllegalOwner);
 	}
@@ -171,6 +175,8 @@ fn balance_of(
 ```
 
 The curve validates the launch, its configuration, its vaults, and both token programs itself. It does not check who owns `trader_base` and `trader_quote`; the token program only requires the trader to own the account it debits. Check both yourself, as `balance_of` does, or a caller can send the bought base, or a sale's quote, to an account they control.
+
+Pina 0.27 makes you choose a Token-2022 extension policy before it lets you read a token account. `balance_of` uses `assert_ata_default_extensions`: it admits SPL Token accounts, Token-2022 accounts with no extensions, and Token-2022 associated token accounts. None of the mint extensions a launch accepts requires any other account extension. `assert_no_extensions` would reject Token-2022 associated token accounts. `allow_any_extensions` would also admit account settings this helper has not considered, such as required transfer memos, which the curve's transfers do not attach. The curve can use `allow_any_extensions` on its own vaults because it creates them itself, after checking the mint. On a Pina release without extension policies, omit that call.
 
 Take the slippage limit from your user, who computes it off-chain by [simulating the trade](rust-client.md#quote-a-trade), and pass it through unchanged as `minimum_base_out` or `minimum_quote_out`. The curve enforces it in the same instruction and fails with `SlippageExceeded`; never replace a user's limit with zero. The curve sets no return data, and a `Buy` that reaches the migration price completes the launch and spends less than `quote_amount_in`, so measure what moved, as above, before you credit the user.
 

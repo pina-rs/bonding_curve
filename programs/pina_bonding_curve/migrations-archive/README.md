@@ -1,6 +1,8 @@
 # Migration archive
 
-Historical records only. Nothing here is read by a build, a test, or the `pina` CLI, and nothing here should be edited. The active history is [`../migrations/`](../migrations/).
+Historical records only, and nothing here should be edited. The active history is [`../migrations/`](../migrations/).
+
+No build or `pina` command reads these files. The devnet guard in `deploy:program` does: it reads every archived `manifest.json` to refuse an archived program id, and it stops if `abi-0.21/manifest.json` is missing. The guard's tests use temporary fake manifests, not these files. See [deploying](../../../docs/deploying.md#deploy).
 
 ## `abi-0.21/`
 
@@ -21,4 +23,4 @@ The account, instruction, and event schemas in the new baseline are the same as 
 - The reserved `Migrate` instruction has a new wire format: it takes a list of accounts and an optional step limit.
 - The curve graduates into an AMM whose own history was reset, so its `Pool` accounts carry schema version `0` instead of `1`.
 
-The new history has no publication receipt, so the CLI cannot check a later build against what the receipt recorded. Do not upgrade the deployment named in the receipt in place: deploy a fresh program identity, or first confirm that nothing on it needs to be kept.
+The new history has no publication receipt, so the CLI cannot check a later build against what the receipt recorded. Do not reuse the devnet identity named in the receipt: `deploy:program devnet` refuses it. Devnet needs a [fresh program identity](../../../docs/deploying.md#program-identity).
