@@ -2,6 +2,17 @@
 
 `pina_bonding_curve_client` is the off-chain Rust client, generated from the program's IDL. It builds `solana_instruction::Instruction` values, decodes accounts and events, and exposes the program's errors.
 
+This source tree uses Pina 0.27 (schema ABI 0.22). Until a registry release requires Pina 0.27, clone [the repository](https://github.com/pina-rs/bonding_curve) beside your crate's directory and depend on the client by path:
+
+```toml
+[dependencies]
+pina_bonding_curve_client = { path = "../bonding_curve/clients/rust/pina_bonding_curve" }
+solana-instruction = "3.5"
+solana-pubkey = "4"
+```
+
+To use a registry release instead, which can be built with an older Pina than this source tree:
+
 ```toml
 [dependencies]
 pina_bonding_curve_client = "0.3.0"

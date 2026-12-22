@@ -2,11 +2,22 @@
 
 `pina_bonding_curve_cpi` is a `no_std` crate for on-chain callers. Each instruction is a struct of `&AccountView` fields plus an `ix` struct of arguments. Field names follow the IDL, so numbered fields have no underscore before the digit (`pool_vault0`, `pool_vault1`); build it and call `.invoke(&program)` or `.invoke_signed(&program, signers)`.
 
+This source tree uses Pina 0.27 (schema ABI 0.22). Until a registry release requires Pina 0.27, clone [the repository](https://github.com/pina-rs/bonding_curve) beside your crate's directory and depend on the CPI crate by path:
+
 ```toml
 [dependencies]
-pina = { version = "0.26", default-features = false, features = ["derive", "token"] }
+pina = { version = "0.27", default-features = false, features = ["derive", "token"] }
+pina_bonding_curve_cpi = { path = "../bonding_curve/clients/cpi/pina_bonding_curve" }
+```
+
+To use a registry release instead:
+
+```toml
+[dependencies]
 pina_bonding_curve_cpi = "0.3.0"
 ```
+
+Add `pina` at the version that release requires, as listed in its dependencies on crates.io, with the `derive` and `token` features. It can be older than the version in this source tree.
 
 The crate itself needs no `pina` features. The examples below use `derive` for `#[derive(Accounts)]` and `#[pda]`, and `token` to read token accounts.
 

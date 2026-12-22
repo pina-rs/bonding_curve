@@ -39,12 +39,12 @@
 		"**/node_modules",
 		"**/target",
 		"**/pnpm-lock.yaml",
-		"**/abi_layout.rs",
 		"**/generated/**",
 		"**/.pina-generated.json",
 		"clients/dart/lib/pina_bonding_curve.dart",
 		"vendor/**",
 		"programs/*/migrations/**",
+		"programs/*/migrations-archive/**",
 		"release-notes/**",
 		"changelog.md"
 	],
