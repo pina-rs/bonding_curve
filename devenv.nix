@@ -107,7 +107,7 @@ in
 
     "test:unit".exec = ''
       set -euo pipefail
-      node --test tools/normalize-generated.test.mjs tools/client-guides.test.mjs
+      node --test tools/normalize-generated.test.mjs tools/client-guides.test.mjs tools/deploy-guard.test.mjs
       cargo test --workspace --all-features --locked
       pnpm --dir clients/typescript/pina_bonding_curve build
       pnpm --dir clients/typescript/pina_bonding_curve test
@@ -217,6 +217,57 @@ in
       set -euo pipefail
       cluster="''${1:?usage: deploy:program <devnet|mainnet-beta> [extra pina deploy flags]}"
       shift
+      # Exact names only, and no later flag may retarget what was checked here.
+      # Everything down to `pina deploy` runs before any keypair setting is read.
+      case "$cluster" in
+        devnet | mainnet-beta) ;;
+        *)
+          echo "deploy:program: cluster must be exactly devnet or mainnet-beta" >&2
+          exit 1
+          ;;
+      esac
+      for flag in "$@"; do
+        case "$flag" in
+          --cluster | --cluster=* | --env | --env=* | --project | --project=* | -p* | \
+            --program | --program=* | --remote-command | --remote-command=*)
+            echo "deploy:program: ''${flag%%=*} would override the checked target" >&2
+            exit 1
+            ;;
+        esac
+      done
+      if [ "$cluster" = devnet ]; then
+        node -e '
+          const fs = require("node:fs");
+          const project = "programs/pina_bonding_curve";
+          const identity = (path) => {
+            const { programId } = JSON.parse(fs.readFileSync(path, "utf8"));
+            if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(programId)) throw new Error(path + " has no valid programId");
+            return programId;
+          };
+          try {
+            const active = identity(project + "/migrations/manifest.json");
+            const source = fs.readFileSync(project + "/src/lib.rs", "utf8");
+            if (/^declare_id!\("(\w+)"\);/m.exec(source)?.[1] !== active) {
+              throw new Error("declare_id! does not match the active migration manifest");
+            }
+            const archive = project + "/migrations-archive";
+            const names = fs
+              .readdirSync(archive, { withFileTypes: true })
+              .filter((entry) => entry.isDirectory())
+              .map((entry) => entry.name);
+            // abi-0.21 records the published devnet id, so another archive cannot stand in for it.
+            const archived = [...new Set(["abi-0.21", ...names])].map((name) =>
+              identity(archive + "/" + name + "/manifest.json"),
+            );
+            if (archived.includes(active)) {
+              throw new Error(active + " is an archived program id; create a fresh identity (docs/deploying.md)");
+            }
+          } catch (error) {
+            console.error("deploy:program: refusing devnet: " + error.message);
+            process.exit(1);
+          }
+        '
+      fi
       pina deploy \
         --project programs/pina_bonding_curve \
         --build \

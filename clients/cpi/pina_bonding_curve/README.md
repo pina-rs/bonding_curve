@@ -2,10 +2,23 @@
 
 `no_std` CPI client for calling the [Pina Bonding Curve](https://github.com/pina-rs/bonding_curve) from another Solana program built with [Pina](https://github.com/pina-rs/pina). Generated from the program's IDL.
 
+From the registry:
+
 ```toml
 [dependencies]
 pina_bonding_curve_cpi = "0.3.0"
 ```
+
+Add `pina` at the version that release requires, as listed in its dependencies on crates.io.
+
+To build from source instead, which ABI 0.22 needs until a registry release requires Pina 0.27, clone [the repository](https://github.com/pina-rs/bonding_curve) beside your crate's directory and depend on the CPI crate by path:
+
+```toml
+[dependencies]
+pina_bonding_curve_cpi = { path = "../bonding_curve/clients/cpi/pina_bonding_curve" }
+```
+
+Set your `pina` requirement to match the one in that clone's root `Cargo.toml`.
 
 ```rust
 use pina_bonding_curve_cpi::{Buy, BuyIx, ProgramAccount};

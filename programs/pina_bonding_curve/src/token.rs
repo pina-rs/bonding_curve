@@ -60,9 +60,14 @@ pub fn assert_supported_mint(mint: &AccountView, token_program: &AccountView) ->
 }
 
 /// Token balance of a vault owned by `token_program`.
+///
+/// Token-account extensions are not filtered here. The program creates each
+/// launch vault at the base size, and the mint policy is checked when the
+/// launch or configuration is created, so only the balance is read.
 pub fn vault_amount(vault: &AccountView, token_program: &AccountView) -> Result<u64, ProgramError> {
 	Ok(vault
 		.as_token_account_for_program(token_program.address())?
+		.allow_any_extensions()
 		.amount())
 }
 
@@ -157,9 +162,11 @@ pub fn assert_new_base_mint(
 	decimals: u8,
 ) -> ProgramResult {
 	assert_supported_mint(mint, token_program)?;
+	// The extension policy was enforced by `assert_supported_mint` above.
 	let state = mint
 		.as_token_mint_for_program(token_program.address())
-		.map_err(|_| CurveError::UnsupportedMint)?;
+		.map_err(|_| CurveError::UnsupportedMint)?
+		.allow_any_extensions();
 	if state.supply() != 0
 		|| state.decimals() != decimals
 		|| state.freeze_authority().is_some()

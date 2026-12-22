@@ -2,9 +2,18 @@
 
 Rust client for the [Pina Bonding Curve](https://github.com/pina-rs/bonding_curve), a Solana launchpad that sells a new token along a configurable price curve and then graduates it into the [Pina AMM](https://github.com/pina-rs/amm). Generated from the program's IDL: instruction builders, account decoders, PDA helpers, events, and error codes.
 
+From the registry:
+
 ```toml
 [dependencies]
 pina_bonding_curve_client = "0.3.0"
+```
+
+To build from source instead, which ABI 0.22 needs until a registry release requires Pina 0.27, clone [the repository](https://github.com/pina-rs/bonding_curve) beside your crate's directory and depend on the client by path:
+
+```toml
+[dependencies]
+pina_bonding_curve_client = { path = "../bonding_curve/clients/rust/pina_bonding_curve" }
 ```
 
 ```rust

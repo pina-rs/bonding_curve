@@ -264,6 +264,7 @@ impl<'a> ProcessAccountInfos<'a> for GraduateAccounts<'a> {
 		let lp_total = self
 			.launch_lp_token
 			.as_token_account_for_program(&token::ID)?
+			.allow_any_extensions()
 			.amount();
 		let (creator_lp, partner_lp) = if launch.creator == config.authority {
 			let merged = share_floor(lp_total, config.creator_lp_share)?

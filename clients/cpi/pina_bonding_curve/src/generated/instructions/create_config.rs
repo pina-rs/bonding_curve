@@ -166,14 +166,14 @@ impl CreateConfigIx {
 		}
 		data[offset..offset + 16].copy_from_slice(&self.sqrt_start_price.to_le_bytes());
 		offset += 16;
-		for item in (&self.curve_sqrt_prices).iter() {
+		for item in self.curve_sqrt_prices.iter() {
 				if offset + 16 > data.len() {
 				return Err(ProgramError::InvalidInstructionData);
 			}
 			data[offset..offset + 16].copy_from_slice(&(*item).to_le_bytes());
 			offset += 16;
 		}
-		for item in (&self.curve_liquidities).iter() {
+		for item in self.curve_liquidities.iter() {
 				if offset + 16 > data.len() {
 				return Err(ProgramError::InvalidInstructionData);
 			}

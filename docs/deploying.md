@@ -4,26 +4,57 @@ This is the runbook for deploying the program and preparing the Pina AMM tier it
 
 ## Keys
 
-| Key               | Purpose                                                               | Where it lives                                                                           |
-| ----------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| Program keypair   | The program's address, `Curve1GqpqznjxpJzH313L9CRhAehHaikb4SJMFQeBvP` | Offline backup; locally at `target/deploy/pina_bonding_curve-keypair.json` (git-ignored) |
-| Upgrade authority | Upgrades the program                                                  | A hardware wallet or multisig                                                            |
-| Fee payer         | Pays deployment rent and fees                                         | Any funded wallet                                                                        |
+| Key               | Purpose                                        | Where it lives                                                                           |
+| ----------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Program keypair   | The program's address, the `declare_id!` value | Offline backup; locally at `target/deploy/pina_bonding_curve-keypair.json` (git-ignored) |
+| Upgrade authority | Upgrades the program                           | A hardware wallet or multisig                                                            |
+| Fee payer         | Pays deployment rent and fees                  | Any funded wallet                                                                        |
 
 Never commit a keypair. `pina keys show` compares the local keypair with `declare_id!` in `programs/pina_bonding_curve/src/lib.rs`. Unlike the AMM, the curve's upgrade authority has no other powers: there are no admin instructions.
+
+## Program identity
+
+**Do not authorize a devnet deployment of `Curve1GqpqznjxpJzH313L9CRhAehHaikb4SJMFQeBvP`.** That identity has a devnet publication receipt from schema ABI 0.21, now kept in [`migrations-archive`](../programs/pina_bonding_curve/migrations-archive/README.md). The active ABI 0.22 history has no receipt for it, so Pina cannot check an upgrade against what is deployed there. Devnet needs a fresh identity.
+
+Before anyone authorizes a devnet deployment, all of these must be true:
+
+1. The operator holds a new program keypair, stored outside the repository.
+2. `declare_id!` and the active `migrations/manifest.json` both carry its public key.
+3. The generated clients and every hand-written copy of the old address are updated, reviewed, and merged.
+4. The AMM authority PDA is derived from the new address, and the devnet [tier](#the-amm-tier) is restricted to it.
+5. The authorization names the new program address and the cluster.
+
+```sh
+pina keys new --path programs/pina_bonding_curve --keypair ~/secure/pina_bonding_curve-devnet-keypair.json
+pina migrations create --project programs/pina_bonding_curve
+devenv shell generate:clients
+git grep Curve1GqpqznjxpJzH313L9CRhAehHaikb4SJMFQeBvP   # copies to review by hand
+```
+
+Do not pass `--force` to `pina keys new`: it replaces an existing keypair, which may be the only copy of an upgradeable program's address key.
 
 ## Deploy
 
 The curve calls the Pina AMM during graduation, so deploy against a cluster where the AMM at `pAMMzVPRwtrxQs2CjLTUUpfCAp9XdvVmwwVhpAuCobi` is live.
 
 ```sh
-export PINA_CURVE_PROGRAM_KEYPAIR=~/secure/pina_bonding_curve-keypair.json
+export PINA_CURVE_PROGRAM_KEYPAIR=~/secure/pina_bonding_curve-devnet-keypair.json # the fresh identity
 export PINA_CURVE_UPGRADE_AUTHORITY=~/secure/upgrade-authority.json
 export PINA_CURVE_DEPLOY_KEYPAIR=~/.config/solana/id.json
 
 devenv shell deploy:program devnet
 devenv shell deploy:program mainnet-beta --allow-mainnet
 ```
+
+Set `PINA_CURVE_PROGRAM_KEYPAIR` to the keypair for the address the checkout declares.
+
+Before it reads any keypair setting, `deploy:program` checks its target offline:
+
+- The cluster must be exactly `devnet` or `mainnet-beta`. Aliases and RPC URLs are refused.
+- Extra flags cannot include `--cluster`, `--env`, `--project`, `-p`, `--program`, or `--remote-command`, with or without `=`. They would retarget the deployment, swap the artifact built from this project, or replace the deploy command.
+- On devnet, `declare_id!` must match the active manifest, and that address must not appear in any archived manifest. A missing or unreadable file also stops the deployment, and `migrations-archive/abi-0.21/manifest.json` must exist even when other archives do.
+
+The guard does not check the program identity for `mainnet-beta`, and running `pina deploy` yourself skips it.
 
 `deploy:program` wraps `pina deploy --build`, which builds the artifact, prints the complete plan, asks for confirmation, and **records the migration publication** in `programs/pina_bonding_curve/migrations/publications.json`. Commit that file after every deployment: it freezes the schema versions now live on chain, so a later change to an account layout must ship a migration instead of silently rewriting history. Never deploy with `solana program deploy` directly.
 
@@ -41,15 +72,14 @@ Every configuration names a Pina AMM fee tier restricted to the curve's AMM auth
 # The curve's AMM authority: PDA [b"amm_authority"] under the curve program.
 pina-amm -u mainnet -k ~/secure/amm-upgrade-authority.json \
   config create --index 100 --trade-fee-rate 2500 --protocol-fee-rate 160000 \
-  --creator-fee-rate 5000 --pool-creator-authority HUjATWLMQR85P71zHVoHgbRPTY7xx4gEdyDg7EMin7XX \
+  --creator-fee-rate 5000 --pool-creator-authority <CURVE_AMM_AUTHORITY> \
   --authority <TIER_MULTISIG>
 ```
 
-The PDA is deterministic. Derive it with any client (`findAmmAuthorityPda()` in TypeScript) or with the Solana CLI:
+The PDA is deterministic. Derive `<CURVE_AMM_AUTHORITY>` from the address you are deploying, with a client generated for that address (`findAmmAuthorityPda()` in TypeScript) or with the Solana CLI:
 
-```console
-$ solana find-program-derived-address Curve1GqpqznjxpJzH313L9CRhAehHaikb4SJMFQeBvP string:amm_authority
-HUjATWLMQR85P71zHVoHgbRPTY7xx4gEdyDg7EMin7XX
+```sh
+solana find-program-derived-address <PROGRAM_ID> string:amm_authority
 ```
 
 A deployment with a different program id has a different PDA.

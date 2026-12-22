@@ -2,11 +2,22 @@
 
 `pina_bonding_curve_cpi` is a `no_std` crate for on-chain callers. Each instruction is a struct of `&AccountView` fields plus an `ix` struct of arguments. Field names follow the IDL, so numbered fields have no underscore before the digit (`pool_vault0`, `pool_vault1`); build it and call `.invoke(&program)` or `.invoke_signed(&program, signers)`.
 
+This source tree uses Pina 0.27 (schema ABI 0.22). Until a registry release requires Pina 0.27, clone [the repository](https://github.com/pina-rs/bonding_curve) beside your crate's directory and depend on the CPI crate by path:
+
 ```toml
 [dependencies]
-pina = { version = "0.26", default-features = false, features = ["derive", "token"] }
+pina = { version = "0.27", default-features = false, features = ["derive", "token"] }
+pina_bonding_curve_cpi = { path = "../bonding_curve/clients/cpi/pina_bonding_curve" }
+```
+
+To use a registry release instead:
+
+```toml
+[dependencies]
 pina_bonding_curve_cpi = "0.3.0"
 ```
+
+Add `pina` at the version that release requires, as listed in its dependencies on crates.io, with the `derive` and `token` features. It can be older than the version in this source tree.
 
 The crate itself needs no `pina` features. The examples below use `derive` for `#[derive(Accounts)]` and `#[pda]`, and `token` to read token accounts.
 
@@ -151,7 +162,11 @@ fn balance_of(
 	token_program: &AccountView,
 	owner: &Address,
 ) -> Result<u64, ProgramError> {
-	let token = account.as_token_account_for_program(token_program.address())?;
+	// Accept a plain token account or an associated token account, whose only
+	// Token-2022 extension is `ImmutableOwner`. Reject every other extension.
+	let token = account
+		.as_token_account_for_program(token_program.address())?
+		.assert_ata_default_extensions()?;
 	if token.owner() != owner {
 		return Err(ProgramError::IllegalOwner);
 	}
@@ -160,6 +175,8 @@ fn balance_of(
 ```
 
 The curve validates the launch, its configuration, its vaults, and both token programs itself. It does not check who owns `trader_base` and `trader_quote`; the token program only requires the trader to own the account it debits. Check both yourself, as `balance_of` does, or a caller can send the bought base, or a sale's quote, to an account they control.
+
+Pina 0.27 makes you choose a Token-2022 extension policy before it lets you read a token account. `balance_of` uses `assert_ata_default_extensions`: it admits SPL Token accounts, Token-2022 accounts with no extensions, and Token-2022 associated token accounts. None of the mint extensions a launch accepts requires any other account extension. `assert_no_extensions` would reject Token-2022 associated token accounts. `allow_any_extensions` would also admit account settings this helper has not considered, such as required transfer memos, which the curve's transfers do not attach. The curve can use `allow_any_extensions` on its own vaults because it creates them itself, after checking the mint. On a Pina release without extension policies, omit that call.
 
 Take the slippage limit from your user, who computes it off-chain by [simulating the trade](rust-client.md#quote-a-trade), and pass it through unchanged as `minimum_base_out` or `minimum_quote_out`. The curve enforces it in the same instruction and fails with `SlippageExceeded`; never replace a user's limit with zero. The curve sets no return data, and a `Buy` that reaches the migration price completes the launch and spends less than `quote_amount_in`, so measure what moved, as above, before you credit the user.
 

@@ -13,6 +13,7 @@ The on-chain Pina Bonding Curve program: self-serve launchpads whose tokens sell
 | `src/events.rs`       | Events written to the transaction log                               |
 | `src/errors.rs`       | Error codes                                                         |
 | `migrations/`         | Pina's schema history; never edit by hand                           |
+| `migrations-archive/` | Byte-for-byte records from before a history reset; nothing reads it |
 | `tests/surfpool/`     | End-to-end suite against the compiled curve and the pinned AMM      |
 
 ```sh
