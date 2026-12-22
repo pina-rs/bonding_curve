@@ -6,7 +6,7 @@ From the registry:
 
 ```toml
 [dependencies]
-pina_bonding_curve_client = "0.3.0"
+pina_bonding_curve_client = "0.4.0"
 ```
 
 To build from source instead, which ABI 0.22 needs until a registry release requires Pina 0.27, clone [the repository](https://github.com/pina-rs/bonding_curve) beside your crate's directory and depend on the client by path:
