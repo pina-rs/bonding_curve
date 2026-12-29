@@ -15,7 +15,7 @@ To use a registry release instead, which can be built with an older Pina than th
 
 ```toml
 [dependencies]
-pina_bonding_curve_client = "0.3.0"
+pina_bonding_curve_client = "0.4.0"
 solana-instruction = "3.5"
 solana-pubkey = "4"
 ```

@@ -6,7 +6,7 @@ From the registry:
 
 ```toml
 [dependencies]
-pina_bonding_curve_cpi = "0.3.0"
+pina_bonding_curve_cpi = "0.4.0"
 ```
 
 Add `pina` at the version that release requires, as listed in its dependencies on crates.io.
